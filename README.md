@@ -19,7 +19,7 @@ The file list comes from a small, separate Google Apps Script (not the AccrePort
 
 1. Upload `index.html` to this repo (branch `main`).
 2. Go to **Settings → Pages → Deploy from a branch**, choose `main` and `/ (root)`, then click **Save**.
-3. After 1–2 minutes the page is at `https://m1kels0n.github.io/maie-area-2-7/`.
+3. After 1–2 minutes the page is at `https://michaeltup.github.io/maie-area-2-7/`.
 
 ## Make a change
 
