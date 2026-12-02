@@ -1,5 +1,5 @@
-MAT-THE · Area 2 and Area 7 documents
-A simple page for one accreditor. It has no login, large text and big buttons. It lists every file for MAT-THE Area 2 and Area 7:
+MAT-THE · Areas 2, 7, 8, 9 and 10 documents
+A simple page for one accreditor. It has no login, large text and big buttons. It lists every file for MAT-THE Areas 2, 7, 8, 9 and 10:
 Self-Survey: the Self-Survey Report and the supporting evidence.
 PPP
 Compliance Report
