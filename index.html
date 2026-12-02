@@ -1,3 +1,6 @@
+
+index.html
+100%
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#7a0019">
-<title>MAIE-AS · Area 2 and Area 7</title>
+<title>MAT-THE · Area 2 and Area 7</title>
 <style>
   :root {
     --maroon: #7a0019;
@@ -121,7 +124,7 @@
 <body>
 <header class="top">
   <a class="brand" href="#/" data-nav>
-    <strong>MAIE-AS</strong>
+    <strong>MAT-THE</strong>
     <span>Accreditation · Area 2 and Area 7</span>
   </a>
 </header>
@@ -140,7 +143,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbxeYVe5BiGCvRImA_CDsqBY
 const COVER_POPOUT_BUTTON = true;
 // ────────────────────────────────────────────────────────────────────────────
 
-const STORE_KEY = 'maie-a27-list-v1';
+const STORE_KEY = 'matthe-a27-list-v1';
 const TIMEOUT_MS = 90000;
 const SECTION_NOTE = { ss: 'Report and supporting evidence', ppp: 'Program Performance Profile' };
 
@@ -163,7 +166,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 const plural = (n) => (n === 1 ? '1 file' : n + ' files');
 const link = (...parts) => '#/' + parts.map(encodeURIComponent).join('/');
 
-/** "MAIE-AS_AREA 2_COMPLIANCE REPORT.pdf" → "MAIE-AS AREA 2 COMPLIANCE REPORT" */
+/** "MAT-THE_AREA 2_COMPLIANCE REPORT.pdf" → "MAT-THE AREA 2 COMPLIANCE REPORT" */
 function clean(name) {
   return String(name)
     .replace(/\.(pdf|docx?|xlsx?|pptx?|jpe?g|png)$/i, '')
@@ -315,14 +318,14 @@ function back() {
 // ── Views ───────────────────────────────────────────────────────────────────
 
 const backBtn = () => `<button type="button" class="back" data-back>${ICON.back}Back</button>`;
-const crumb = (parts) => `<p class="crumb">${['MAIE-AS'].concat(parts).map(esc).join(' › ')}</p>`;
+const crumb = (parts) => `<p class="crumb">${['MAT-THE'].concat(parts).map(esc).join(' › ')}</p>`;
 
 function fileBtn(f, href) {
   return `<a class="big file" href="${href}" data-nav>${ICON.doc}<span class="txt">${esc(clean(f.name))}</span></a>`;
 }
 
 function viewHome() {
-  document.title = 'MAIE-AS · Area 2 and Area 7';
+  document.title = 'MAT-THE · Area 2 and Area 7';
   return '<h1>Choose an area</h1>' + DATA.areas.map((a) => `
     <a class="big area" href="${link(a.code)}" data-nav>
       <span class="txt">Area ${esc(a.code)}<small>${esc(a.name)}</small></span><span class="chev" aria-hidden="true">›</span>
@@ -330,7 +333,7 @@ function viewHome() {
 }
 
 function viewArea(a) {
-  document.title = `Area ${a.code} · MAIE-AS`;
+  document.title = `Area ${a.code} · MAT-THE`;
   const buttons = a.sections.map((s) => {
     const note = SECTION_NOTE[s.key] ? `<small>${esc(SECTION_NOTE[s.key])}</small>` : '';
     if (!s.count) {
@@ -346,7 +349,7 @@ function viewArea(a) {
 }
 
 function viewSection(a, s) {
-  document.title = `${s.title} · Area ${a.code} · MAIE-AS`;
+  document.title = `${s.title} · Area ${a.code} · MAT-THE`;
   let html = backBtn() + crumb([`Area ${a.code}`, s.title]) + `<h1>${esc(s.title)}</h1>`;
   if (!s.count) return html + '<p class="note">No documents yet.</p>';
   s.groups.forEach((g) => {
@@ -365,7 +368,7 @@ function viewSection(a, s) {
 }
 
 function viewFolder(a, s, top) {
-  document.title = `${clean(top.name)} · MAIE-AS`;
+  document.title = `${clean(top.name)} · MAT-THE`;
   let html = backBtn() + crumb([`Area ${a.code}`, s.title]) + `<h1>${esc(clean(top.name))}</h1>`;
   const fileLink = (f) => fileBtn(f, link(a.code, s.key, top.id, f.id));
   html += top.files.map(fileLink).join('');
@@ -393,7 +396,7 @@ function previewUrl(f) {
 }
 
 function viewDocument(f) {
-  document.title = `${clean(f.name)} · MAIE-AS`;
+  document.title = `${clean(f.name)} · MAT-THE`;
   const url = previewUrl(f);
   const body = url
     ? `<p class="vloading">Opening the document…</p>
@@ -406,7 +409,7 @@ function viewDocument(f) {
 }
 
 function viewMissing(what) {
-  document.title = 'Not found · MAIE-AS';
+  document.title = 'Not found · MAT-THE';
   return backBtn() + `<h1>${esc(what)} is not here any more</h1>
     <p class="note">It may have been moved or renamed. Please go back and choose again.</p>`;
 }
@@ -525,3 +528,4 @@ if (!history.state) history.replaceState({ d: 0, y: 0 }, '', location.hash || '#
 </script>
 </body>
 </html>
+Displaying index.html.
